@@ -5,106 +5,146 @@ using System.Linq;
 
 class Program
 {
+    static List<double> grades = new List<double>();
+
     static void Main()
     {
-        List<double> grades = new List<double>();
-
         while (true)
         {
-            Console.WriteLine("\n===== Student Grades =====");
-            Console.WriteLine("1. Add a grade");
-            Console.WriteLine("2. Remove a grade");
-            Console.WriteLine("3. Search for a grade");
-            Console.WriteLine("4. Sort");
-            Console.WriteLine("5. Show statistics");
-            Console.WriteLine("6. Exit");
+            ShowMenu();
 
-            Console.Write("Enter your choice: ");
-            int choice = Convert.ToInt32(Console.ReadLine());
+            Console.Write("\nEnter your choice: ");
+            int.TryParse(Console.ReadLine(), out int choice);
 
-            // 1. Add a grade
             if (choice == 1)
             {
-                Console.Write("Enter a grade: ");
-                double grade = Convert.ToDouble(Console.ReadLine());
-
-                grades.Add(grade);
-
-                Console.WriteLine("Grade added successfully!");
+                AddGrade();
             }
-
-            // 2. Remove a grade
             else if (choice == 2)
             {
-                Console.Write("Enter grade to remove: ");
-                double grade = Convert.ToDouble(Console.ReadLine());
-
-                if (grades.Remove(grade))
-                {
-                    Console.WriteLine("Grade removed successfully!");
-                }
-                else
-                {
-                    Console.WriteLine("Grade not found!");
-                }
+                RemoveGrade();
             }
-
-            // 3. Search for a grade
             else if (choice == 3)
             {
-                Console.Write("Enter grade to search: ");
-                double grade = Convert.ToDouble(Console.ReadLine());
-
-                if (grades.Contains(grade))
-                {
-                    Console.WriteLine("Grade found!");
-                }
-                else
-                {
-                    Console.WriteLine("Grade not found!");
-                }
+                SearchGrade();
             }
-
-            // 4. Sort grades
             else if (choice == 4)
             {
-                grades.Sort();
-
-                Console.WriteLine("Sorted grades:");
-
-                foreach (double g in grades)
-                {
-                    Console.WriteLine(g);
-                }
+                SortGrades();
             }
-
-            // 5. Show statistics
             else if (choice == 5)
             {
-                if (grades.Count == 0)
-                {
-                    Console.WriteLine("No grades available!");
-                }
-                else
-                {
-                    Console.WriteLine("Minimum: " + grades.Min());
-                    Console.WriteLine("Maximum: " + grades.Max());
-                    Console.WriteLine("Average: " + grades.Average());
-                }
+                ShowStatistics();
             }
-
-            // 6. Exit
             else if (choice == 6)
             {
                 Console.WriteLine("Goodbye!");
                 break;
             }
-
-            // Invalid choice
             else
             {
-                Console.WriteLine("Invalid choice! Try again.");
+                Console.WriteLine("Invalid choice!");
             }
+        }
+    }
+
+    // Show menu
+    static void ShowMenu()
+    {
+        Console.WriteLine("\n===== Student Grades =====");
+        Console.WriteLine("1. Add a grade");
+        Console.WriteLine("2. Remove a grade");
+        Console.WriteLine("3. Search for a grade");
+        Console.WriteLine("4. Sort");
+        Console.WriteLine("5. Show statistics");
+        Console.WriteLine("6. Exit");
+    }
+
+    // Add grade
+    static void AddGrade()
+    {
+        Console.Write("\nEnter a grade: ");
+
+        if (double.TryParse(Console.ReadLine(), out double grade))
+        {
+            grades.Add(grade);
+            Console.WriteLine("Grade added successfully!");
+        }
+        else
+        {
+            Console.WriteLine("Invalid grade!");
+        }
+    }
+
+    // Remove grade
+    static void RemoveGrade()
+    {
+        Console.Write("\nEnter grade to remove: ");
+
+        if (double.TryParse(Console.ReadLine(), out double grade))
+        {
+            if (grades.Remove(grade))
+            {
+                Console.WriteLine("Grade removed successfully!");
+            }
+            else
+            {
+                Console.WriteLine("Grade not found!");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid grade!");
+        }
+    }
+
+    // Search grade
+    static void SearchGrade()
+    {
+        Console.Write("\nEnter grade to search: ");
+
+        if (double.TryParse(Console.ReadLine(), out double grade))
+        {
+            if (grades.Contains(grade))
+            {
+                Console.WriteLine("Grade found!");
+            }
+            else
+            {
+                Console.WriteLine("Grade not found!");
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid grade!");
+        }
+    }
+
+    // Sort grades
+    static void SortGrades()
+    {
+        grades.Sort();
+
+        Console.WriteLine("\nSorted grades:");
+
+        foreach (double grade in grades)
+        {
+            Console.WriteLine(grade);
+        }
+    }
+
+    // Show statistics
+    static void ShowStatistics()
+    {
+        if (grades.Count == 0)
+        {
+            Console.WriteLine("No grades available!");
+        }
+        else
+        {
+            Console.WriteLine("\nMinimum: " + grades.Min());
+            Console.WriteLine("Maximum: " + grades.Max());
+            Console.WriteLine("Average: " + grades.Average());
         }
     }
 }
